@@ -23,6 +23,7 @@ python3 main.py
 ```
 
 The program prints exactly one line (42 characters) and nothing else.
+It also writes the line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt) for the judge.
 
 ## About
 

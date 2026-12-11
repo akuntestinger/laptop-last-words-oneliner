@@ -6,7 +6,12 @@ Said Before Dying". The program prints exactly one line: the laptop's
 last words, and nothing else.
 """
 
+import os
+
 LINE = "I die as I lived: overheating on your lap."
+
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def check_entry():
@@ -28,6 +33,10 @@ def main():
     if not check_entry():
         raise SystemExit("entry line failed its self-check")
     print(LINE)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(LINE)
+    os.chmod(OUTPUT_PATH, 0o644)
 
 
 if __name__ == "__main__":
