@@ -17,6 +17,10 @@ def check_entry():
         return False
     if "\n" in LINE or "\r" in LINE:
         return False
+    # The printed line must be exactly the joke — no stray leading/trailing
+    # spaces that would show up in the output.
+    if LINE != LINE.strip():
+        return False
     return True
 
 
